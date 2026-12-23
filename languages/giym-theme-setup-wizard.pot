@@ -1,0 +1,354 @@
+# Copyright (C) 2026 PT Infotech Team
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mednex Theme Setup Wizard 1.0.0\n"
+"Report-Msgid-Bugs-To: https://ptinfotech.com/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-15T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-07-15T00:00:00+00:00\n"
+"X-Domain: mednex-theme-setup-wizard\n"
+
+#: config/wizard-config.php:18
+msgid "Mednex Theme Setup Wizard"
+msgstr ""
+
+#: config/wizard-config.php:19
+msgid "This wizard will help you install required plugins, import demo content, and configure your new site in a few simple steps."
+msgstr ""
+
+#: config/wizard-config.php:40
+msgid "Default Demo"
+msgstr ""
+
+#: includes/Ajax/ContentAjax.php:45
+#: includes/Ajax/PluginsAjax.php:46
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/Ajax/PluginsAjax.php:52
+msgid "No plugin slug supplied."
+msgstr ""
+
+#: includes/Admin/Assets.php:77
+#: includes/Ajax/PluginsAjax.php:62
+msgid "Done"
+msgstr ""
+
+#: includes/Ajax/ContentAjax.php:51
+msgid "No content specified."
+msgstr ""
+
+#. translators: %s: comma-separated list of required plugin names
+#: includes/Ajax/ContentAjax.php:65
+msgid "Cannot import content until required plugins are installed and active: %s"
+msgstr ""
+
+#: includes/Export/ExportController.php:71
+#: includes/Wizard/WizardController.php:85
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/Wizard/WizardController.php:98
+msgid "This wizard has no steps configured."
+msgstr ""
+
+#. translators: 1: current step number, 2: total number of steps
+#: includes/Wizard/WizardController.php:143
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/Admin/Menu.php:49
+#: includes/Admin/Notices.php:108
+msgid "Theme Setup Wizard"
+msgstr ""
+
+#: includes/Admin/Notices.php:114
+msgid "Finish setting up your site in a few guided steps."
+msgstr ""
+
+#: includes/Admin/Notices.php:116
+msgid "Start the Wizard"
+msgstr ""
+
+#: includes/Admin/Notices.php:119
+msgid "Dismiss"
+msgstr ""
+
+#: includes/Admin/Notices.php:133
+msgid "Mednex Theme Setup Wizard is active, but the required theme is not. Please activate the matching theme to use this wizard."
+msgstr ""
+
+#: includes/Admin/Menu.php:57
+#: includes/Admin/Menu.php:65
+msgid "Theme Setup"
+msgstr ""
+
+#: includes/Admin/Assets.php:72
+msgid "Installing..."
+msgstr ""
+
+#: includes/Admin/Assets.php:73
+msgid "Verifying..."
+msgstr ""
+
+#: includes/Admin/Assets.php:74
+msgid "Importing..."
+msgstr ""
+
+#: includes/Admin/Assets.php:75
+msgid "Skipped"
+msgstr ""
+
+#: includes/Admin/Assets.php:76
+msgid "Failed"
+msgstr ""
+
+#. translators: 1: attachment URL, 2: error message
+#: includes/Importer/AttachmentImporter.php:70
+msgid "Could not fetch attachment %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: attachment URL, 2: error message
+#: includes/Importer/AttachmentImporter.php:91
+msgid "Could not import attachment %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: post title, 2: error message
+#: includes/Importer/PostImporter.php:122
+msgid "Could not import \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: %s: option name
+#: includes/Importer/OptionsImporter.php:83
+msgid "Skipping option \"%s\": not on the allowed import list."
+msgstr ""
+
+#: includes/Export/ExportController.php:75
+msgid "The export tool is disabled on this site."
+msgstr ""
+
+#: includes/Export/ExportController.php:107
+msgid "Export Content"
+msgstr ""
+
+#: includes/Export/ExportController.php:111
+#: includes/Export/ExportController.php:163
+msgid "Developer Tool"
+msgstr ""
+
+#: includes/Export/ExportController.php:112
+msgid "Export Current Content as a Demo Pack"
+msgstr ""
+
+#: includes/Export/ExportController.php:114
+msgid "This walks every post, page and other public content type on this site, along with menu locations, widgets, and a safe list of theme settings, and writes them out as a content pack the wizard's Content step can import elsewhere."
+msgstr ""
+
+#: includes/Export/ExportController.php:117
+msgid "Run this on a finished reference/staging site, not on a live customer site - it does not modify anything here, but it can take a while on a large site."
+msgstr ""
+
+#: includes/Export/ExportController.php:122
+msgid "Pack name"
+msgstr ""
+
+#: includes/Export/ExportController.php:127
+msgid "Run Export"
+msgstr ""
+
+#: includes/Export/ExportController.php:130
+msgid "Cancel"
+msgstr ""
+
+#: includes/Export/ExportController.php:159
+#: includes/Export/ExportController.php:164
+msgid "Export Complete"
+msgstr ""
+
+#. translators: %s: absolute filesystem path
+#: includes/Export/ExportController.php:169
+msgid "Files were written to: %s"
+msgstr ""
+
+#: includes/Export/ExportController.php:187
+msgid "To make this pack available in the Content step, move that folder into this plugin's content/ directory (or point a demo entry's \"path\" at it directly), then register it under demos in config/wizard-config.php."
+msgstr ""
+
+#: includes/Export/ExportController.php:192
+msgid "Back to the Wizard"
+msgstr ""
+
+#: includes/Export/ExportController.php:209
+msgid "Menu locations"
+msgstr ""
+
+#: includes/Export/ExportController.php:210
+msgid "Theme settings"
+msgstr ""
+
+#: includes/Export/ExportController.php:211
+msgid "Widget types"
+msgstr ""
+
+#. translators: %s: menu location slug
+#: includes/Importer/MenuImporter.php:69
+msgid "Skipping unknown menu location \"%s\"."
+msgstr ""
+
+#. translators: 1: post type label, 2: number of items
+#: includes/Importer/ContentImporter.php:74
+msgid "Import %1$s (%2$d)"
+msgstr ""
+
+#: includes/Importer/ContentImporter.php:85
+msgid "Assign Menus"
+msgstr ""
+
+#: includes/Importer/ContentImporter.php:92
+msgid "Import Widgets"
+msgstr ""
+
+#: includes/Importer/ContentImporter.php:99
+msgid "Import Theme Settings"
+msgstr ""
+
+#: includes/Importer/ContentImporter.php:106
+msgid "Finalizing"
+msgstr ""
+
+#: includes/Importer/ContentImporter.php:136
+msgid "Unknown demo package."
+msgstr ""
+
+#: includes/Importer/ContentImporter.php:176
+msgid "Unknown content type."
+msgstr ""
+
+#. translators: %d: post id
+#: includes/Importer/ContentImporter.php:250
+msgid "Could not resolve the parent for post #%d."
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:37
+msgid "Content"
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:64
+#: includes/Wizard/Steps/ContentStep.php:137
+#: includes/Wizard/Steps/ContentStep.php:173
+msgid "Import Demo Content"
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:88
+msgid "This demo package has no importable content."
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:108
+#: includes/Wizard/Steps/PluginsStep.php:67
+msgid "Pending"
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:119
+msgid "Import & Continue"
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:122
+#: includes/Wizard/Steps/PluginsStep.php:81
+msgid "Skip this step"
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:138
+msgid "No demo content packages are configured."
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:141
+msgid "Continue"
+msgstr ""
+
+#. translators: %s: comma-separated list of required plugin names
+#: includes/Wizard/Steps/ContentStep.php:178
+msgid "The following required plugins must be installed and active before demo content can be imported: %s"
+msgstr ""
+
+#: includes/Wizard/Steps/ContentStep.php:185
+msgid "Go to Plugins Step"
+msgstr ""
+
+#: includes/Wizard/Steps/PluginsStep.php:42
+msgid "Plugins"
+msgstr ""
+
+#: includes/Wizard/Steps/PluginsStep.php:54
+msgid "Install Plugins"
+msgstr ""
+
+#: includes/Wizard/Steps/PluginsStep.php:55
+msgid "The following plugins are required or recommended for this theme."
+msgstr ""
+
+#: includes/Wizard/Steps/PluginsStep.php:58
+msgid "All required plugins are already installed and active."
+msgstr ""
+
+#: includes/Wizard/Steps/PluginsStep.php:67
+msgid "Active"
+msgstr ""
+
+#: includes/Wizard/Steps/PluginsStep.php:78
+msgid "Install & Continue"
+msgstr ""
+
+#: includes/Wizard/Steps/ReadyStep.php:35
+msgid "Ready!"
+msgstr ""
+
+#: includes/Wizard/Steps/ReadyStep.php:56
+msgid "All Done!"
+msgstr ""
+
+#: includes/Wizard/Steps/ReadyStep.php:57
+msgid "Your site has been set up. Here are some places to go next:"
+msgstr ""
+
+#: includes/Wizard/Steps/ReadyStep.php:62
+msgid "View Your Site"
+msgstr ""
+
+#: includes/Wizard/Steps/ReadyStep.php:67
+msgid "Open the Customizer"
+msgstr ""
+
+#: includes/Wizard/Steps/ReadyStep.php:72
+msgid "Return to Dashboard"
+msgstr ""
+
+#: includes/Wizard/Steps/WelcomeStep.php:34
+msgid "Welcome"
+msgstr ""
+
+#: includes/Wizard/Steps/WelcomeStep.php:51
+msgid "It looks like you already ran this wizard before. Running it again will let you reinstall plugins or reimport content."
+msgstr ""
+
+#: includes/Wizard/Steps/WelcomeStep.php:57
+msgid "Let's Go"
+msgstr ""
+
+#: includes/Wizard/Steps/WelcomeStep.php:64
+msgid "Export current content as a demo pack"
+msgstr ""
+
+#: includes/Plugins/PluginInstaller.php:169
+msgid "Activating Plugin"
+msgstr ""
+
+#: includes/Plugins/PluginInstaller.php:170
+msgid "Updating Plugin"
+msgstr ""
+
+#: includes/Plugins/PluginInstaller.php:171
+msgid "Installing Plugin"
+msgstr ""

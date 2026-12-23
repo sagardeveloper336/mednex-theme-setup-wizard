@@ -1,0 +1,578 @@
+/**
+ * Mednex Theme Setup Wizard - standalone admin page chrome.
+ *
+ * The wizard renders its own <html> document (no wp-admin chrome, see
+ * WizardController::print_header()), so this stylesheet owns the full
+ * page: background, layout, typography, and every control on it
+ * (including generic `.button` classes, since wp-admin's own button
+ * styles are never loaded here).
+ *
+ * Design tokens are custom properties on :root, redefined for dark mode
+ * under prefers-color-scheme so every component below reads through the
+ * token rather than hard-coding a color.
+ */
+
+:root {
+	--gtw-accent: #4438c4;
+	--gtw-accent-strong: #372da0;
+	--gtw-accent-tint: #edebfb;
+	--gtw-accent-ink: #ffffff;
+
+	--gtw-paper: #f6f4f1;
+	--gtw-surface: #ffffff;
+	--gtw-ink: #1b1a22;
+	--gtw-ink-soft: #58566a;
+	--gtw-line: #e4e1dc;
+
+	--gtw-success: #1f9d6b;
+	--gtw-success-tint: #e4f5ec;
+	--gtw-warning: #c98a1b;
+	--gtw-warning-tint: #fbf0dc;
+	--gtw-critical: #d64545;
+	--gtw-critical-tint: #fbe7e7;
+
+	--gtw-radius-lg: 14px;
+	--gtw-radius: 8px;
+	--gtw-radius-sm: 5px;
+	--gtw-shadow: 0 1px 2px rgba(27, 26, 34, 0.04), 0 12px 32px -16px rgba(27, 26, 34, 0.18);
+
+	--gtw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--gtw-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--gtw-accent: #8c7cff;
+		--gtw-accent-strong: #a99bff;
+		--gtw-accent-tint: #2a2650;
+		--gtw-accent-ink: #17151f;
+
+		--gtw-paper: #18171d;
+		--gtw-surface: #201f27;
+		--gtw-ink: #ecebf2;
+		--gtw-ink-soft: #a6a3b8;
+		--gtw-line: #322f3b;
+
+		--gtw-success: #35b682;
+		--gtw-success-tint: #16302a;
+		--gtw-warning: #e0a83c;
+		--gtw-warning-tint: #332a16;
+		--gtw-critical: #e86363;
+		--gtw-critical-tint: #3a1e20;
+
+		--gtw-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 48px -20px rgba(0, 0, 0, 0.6);
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.mednex-tsw-body {
+	background: var(--gtw-paper);
+	margin: 0;
+	padding: 48px 20px;
+	font-family: var(--gtw-font);
+	color: var(--gtw-ink);
+	line-height: 1.55;
+	font-variant-numeric: tabular-nums;
+}
+
+.mednex-tsw-wrap {
+	max-width: 900px;
+	margin: 200px auto 0;
+	background: var(--gtw-surface);
+	border-radius: var(--gtw-radius-lg);
+	box-shadow: var(--gtw-shadow);
+	border: 1px solid var(--gtw-line);
+	overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+
+.mednex-tsw-header {
+	padding: 36px 48px 0;
+	text-align: center;
+}
+
+.mednex-tsw-header h1 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+.mednex-tsw-logo {
+	max-height: 56px;
+	width: auto;
+}
+
+/* ---------- Step rail: a numbered circuit-track, since these steps
+   really do run in a fixed order and earlier ones stay clickable ---------- */
+
+.mednex-tsw-steps {
+	--mednex-tsw-step-count: 5;
+	display: flex;
+	list-style: none;
+	margin: 32px 0 0;
+	padding: 0 48px;
+	gap: 0;
+}
+
+.mednex-tsw-step {
+	position: relative;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding-bottom: 24px;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+	color: var(--gtw-ink-soft);
+}
+
+.mednex-tsw-step a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	text-decoration: none;
+	color: inherit;
+}
+
+/* connector line running through every badge, split at the badge itself */
+.mednex-tsw-step::before {
+	content: "";
+	position: absolute;
+	top: 13px;
+	left: -50%;
+	width: 100%;
+	height: 2px;
+	background: var(--gtw-line);
+	z-index: 0;
+}
+
+.mednex-tsw-step:first-child::before {
+	display: none;
+}
+
+.mednex-tsw-step.is-done::before,
+.mednex-tsw-step.is-active::before {
+	background: var(--gtw-accent);
+}
+
+.mednex-tsw-step-badge {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--gtw-surface);
+	border: 2px solid var(--gtw-line);
+	color: var(--gtw-ink-soft);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.mednex-tsw-step.is-active .mednex-tsw-step-badge {
+	border-color: var(--gtw-accent);
+	color: var(--gtw-accent);
+	box-shadow: 0 0 0 4px var(--gtw-accent-tint);
+}
+
+.mednex-tsw-step.is-done .mednex-tsw-step-badge {
+	border-color: var(--gtw-accent);
+	background: var(--gtw-accent);
+}
+
+.mednex-tsw-step.is-done .mednex-tsw-step-badge::after {
+	content: "";
+	width: 6px;
+	height: 10px;
+	border-right: 2px solid var(--gtw-accent-ink);
+	border-bottom: 2px solid var(--gtw-accent-ink);
+	transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.mednex-tsw-step.is-active .mednex-tsw-step-label {
+	color: var(--gtw-ink);
+}
+
+.mednex-tsw-step-label {
+	max-width: 88px;
+}
+
+/* ---------- Content column ---------- */
+
+.mednex-tsw-content {
+	padding: 40px 48px 48px;
+}
+
+.mednex-tsw-eyebrow {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--gtw-accent);
+}
+
+.mednex-tsw-panel h2 {
+	margin: 0 0 12px;
+	font-size: 24px;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+.mednex-tsw-panel > p,
+.mednex-tsw-lede {
+	max-width: 62ch;
+	color: var(--gtw-ink-soft);
+	font-size: 15px;
+}
+
+.mednex-tsw-notice {
+	background: var(--gtw-accent-tint);
+	border-left: 3px solid var(--gtw-accent);
+	border-radius: 0 var(--gtw-radius-sm) var(--gtw-radius-sm) 0;
+	padding: 12px 16px;
+	margin: 16px 0;
+	font-size: 14px;
+}
+
+/* ---------- Plugins list ---------- */
+
+.mednex-tsw-plugins {
+	list-style: none;
+	margin: 24px 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mednex-tsw-plugin {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border: 1px solid var(--gtw-line);
+	border-radius: var(--gtw-radius);
+	background: var(--gtw-surface);
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mednex-tsw-plugin.is-complete {
+	border-color: var(--gtw-success);
+	background: var(--gtw-success-tint);
+}
+
+.mednex-tsw-plugin-name {
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.mednex-tsw-plugin-status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* ---------- Status pills (semantic color, kept separate from the brand accent) ---------- */
+
+.mednex-tsw-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	white-space: nowrap;
+	background: var(--gtw-line);
+	color: var(--gtw-ink-soft);
+}
+
+.mednex-tsw-pill.is-pending {
+	background: var(--gtw-line);
+	color: var(--gtw-ink-soft);
+}
+
+.mednex-tsw-pill.is-busy {
+	background: var(--gtw-warning-tint);
+	color: var(--gtw-warning);
+}
+
+.mednex-tsw-pill.is-done {
+	background: var(--gtw-success-tint);
+	color: var(--gtw-success);
+}
+
+.mednex-tsw-pill.is-failed {
+	background: var(--gtw-critical-tint);
+	color: var(--gtw-critical);
+}
+
+/* ---------- Custom spinner (replaces wp-admin's spin.gif, which isn't
+   loaded on this standalone page) ---------- */
+
+.mednex-tsw-spinner {
+	display: none;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid var(--gtw-line);
+	border-top-color: var(--gtw-accent);
+	flex: none;
+}
+
+.mednex-tsw-spinner.is-active {
+	display: inline-block;
+	animation: mednex-tsw-spin 0.7s linear infinite;
+}
+
+@keyframes mednex-tsw-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mednex-tsw-spinner.is-active {
+		animation: none;
+		border-top-color: var(--gtw-warning);
+	}
+}
+
+/* ---------- Demo picker ---------- */
+
+.mednex-tsw-demos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	list-style: none;
+	margin: 20px 0;
+	padding: 0;
+}
+
+.mednex-tsw-demos input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+}
+
+.mednex-tsw-demos label {
+	display: block;
+	width: 150px;
+	border: 2px solid var(--gtw-line);
+	border-radius: var(--gtw-radius);
+	padding: 10px;
+	cursor: pointer;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 600;
+	transition: border-color 0.15s ease;
+}
+
+.mednex-tsw-demos label:has(input:checked),
+.mednex-tsw-demos label:focus-within {
+	border-color: var(--gtw-accent);
+	box-shadow: 0 0 0 3px var(--gtw-accent-tint);
+}
+
+.mednex-tsw-demos img {
+	max-width: 100%;
+	border-radius: var(--gtw-radius-sm);
+	display: block;
+	margin: 0 0 8px;
+}
+
+/* ---------- Content checklist ---------- */
+
+.mednex-tsw-content-rows {
+	margin: 24px 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	width: 100%;
+	border: 1px solid var(--gtw-line);
+	border-radius: var(--gtw-radius);
+	overflow: hidden;
+}
+
+.mednex-tsw-content-row td {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--gtw-line);
+	vertical-align: middle;
+}
+
+.mednex-tsw-content-row:last-child td {
+	border-bottom: none;
+}
+
+.mednex-tsw-content-row.is-complete {
+	background: var(--gtw-success-tint);
+}
+
+.mednex-tsw-content-row-check {
+	width: 34px;
+}
+
+.mednex-tsw-content-row-label {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.mednex-tsw-content-row-status {
+	width: 130px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.mednex-tsw-content-row-status .mednex-tsw-pill,
+.mednex-tsw-content-row-status .mednex-tsw-spinner {
+	vertical-align: middle;
+}
+
+.mednex-tsw-content-row-status .mednex-tsw-pill {
+	margin-right: 6px;
+}
+
+/* ---------- Form controls ---------- */
+
+input[type="text"] {
+	font-family: var(--gtw-font);
+	font-size: 14px;
+	padding: 8px 12px;
+	border: 1px solid var(--gtw-line);
+	border-radius: var(--gtw-radius-sm);
+	background: var(--gtw-surface);
+	color: var(--gtw-ink);
+	width: 100%;
+	max-width: 360px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+	accent-color: var(--gtw-accent);
+	width: 16px;
+	height: 16px;
+}
+
+label {
+	font-size: 14px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--gtw-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- Buttons (wp-admin's own button CSS isn't loaded on this
+   standalone page, so `.button`/`.button-primary` are defined here) ---------- */
+
+.button {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	font-family: var(--gtw-font);
+	font-size: 14px;
+	font-weight: 600;
+	padding: 10px 18px;
+	border-radius: var(--gtw-radius-sm);
+	border: 1px solid var(--gtw-line);
+	background: var(--gtw-surface);
+	color: var(--gtw-ink);
+	text-decoration: none;
+	cursor: pointer;
+	transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.button:hover {
+	border-color: var(--gtw-ink-soft);
+}
+
+.button-primary {
+	background: var(--gtw-accent);
+	border-color: var(--gtw-accent);
+	color: var(--gtw-accent-ink);
+}
+
+.button-primary:hover {
+	background: var(--gtw-accent-strong);
+	border-color: var(--gtw-accent-strong);
+	color: var(--gtw-accent-ink);
+}
+
+.button-hero {
+	padding: 14px 28px;
+	font-size: 15px;
+}
+
+.mednex-tsw-button-next.is-busy {
+	opacity: 0.6;
+	pointer-events: none;
+	transform: scale(0.99);
+}
+
+.mednex-tsw-button-skip {
+	background: transparent;
+	border-color: transparent;
+	color: var(--gtw-ink-soft);
+	font-weight: 500;
+}
+
+.mednex-tsw-button-skip:hover {
+	color: var(--gtw-ink);
+	border-color: transparent;
+	background: transparent;
+}
+
+/* ---------- Ready step ---------- */
+
+.mednex-tsw-next-steps {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	list-style: none;
+	margin: 24px 0 0;
+	padding: 0;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+	.mednex-tsw-body {
+		padding: 0;
+	}
+
+	.mednex-tsw-wrap {
+		border-radius: 0;
+		border: none;
+		box-shadow: none;
+	}
+
+	.mednex-tsw-header,
+	.mednex-tsw-content {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	.mednex-tsw-steps {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	.mednex-tsw-step-label {
+		display: none;
+	}
+}
